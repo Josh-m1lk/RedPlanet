@@ -6,6 +6,7 @@ public class EnemyHealth : MonoBehaviour
     public float currentHealth;
     public float maxHealth = 100f;
     [SerializeField]private bool isDead = false;
+    [SerializeField] Animator animator;
     
     void Start()
     {
@@ -27,6 +28,7 @@ public class EnemyHealth : MonoBehaviour
     public void Death()
     {
         isDead = true;
+        animator.SetTrigger("IsDead");
         Destroy(gameObject);//If enemy reaches 0 health they die
     }
 }
